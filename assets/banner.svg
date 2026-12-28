@@ -1,35 +1,57 @@
-<svg width="100%" viewBox="0 0 1200 340" xmlns="http://www.w3.org/2000/svg">
+<svg width="100%" viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bgFinal" x1="0%" y1="0%" x2="100%" y2="100%">
+    <!-- Deep Space / Pure Black Background -->
+    <linearGradient id="bg3d" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#050505"/>
-      <stop offset="50%" stop-color="#101014"/>
-      <stop offset="100%" stop-color="#14071a"/>
+      <stop offset="55%" stop-color="#0b0910"/>
+      <stop offset="100%" stop-color="#140617"/>
     </linearGradient>
 
-    <radialGradient id="redPurpleGlow" cx="50%" cy="48%" r="48%">
-      <stop offset="0%" stop-color="#FF1744" stop-opacity="0.28"/>
-      <stop offset="55%" stop-color="#A855F7" stop-opacity="0.14"/>
+    <radialGradient id="globeGlow" cx="76%" cy="48%" r="32%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.35"/>
+      <stop offset="45%" stop-color="#FF1744" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="#050505" stop-opacity="0"/>
     </radialGradient>
 
-    <linearGradient id="accentFinal" x1="0%" y1="0%" x2="100%" y2="0%">
+    <radialGradient id="leftGlow" cx="26%" cy="44%" r="30%">
+      <stop offset="0%" stop-color="#FF1744" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#050505" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="redPurple" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FF1744"/>
-      <stop offset="65%" stop-color="#A855F7"/>
+      <stop offset="60%" stop-color="#A855F7"/>
       <stop offset="100%" stop-color="#00E5FF"/>
     </linearGradient>
 
-    <linearGradient id="borderFinal" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FF1744"/>
-      <stop offset="50%" stop-color="#A855F7"/>
-      <stop offset="100%" stop-color="#FF1744"/>
+    <linearGradient id="border3d" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF1744" stop-opacity="0.2"/>
+      <stop offset="28%" stop-color="#FF1744" stop-opacity="0.95"/>
+      <stop offset="68%" stop-color="#A855F7" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.5"/>
     </linearGradient>
 
-    <linearGradient id="sRedPurple" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF1744"/>
-      <stop offset="100%" stop-color="#A855F7"/>
+    <linearGradient id="cubeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF1744" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0.35"/>
     </linearGradient>
 
-    <filter id="glowFinal" x="-25%" y="-25%" width="150%" height="150%">
+    <linearGradient id="cubeLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF1744" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#3b0724" stop-opacity="0.5"/>
+    </linearGradient>
+
+    <linearGradient id="cubeRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <linearGradient id="glassPanel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a1625" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#0d0d14" stop-opacity="0.72"/>
+    </linearGradient>
+
+    <filter id="neonGlow3d" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
@@ -37,79 +59,209 @@
       </feMerge>
     </filter>
 
-    <pattern id="gridFinal" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#FF1744" stroke-opacity="0.06" stroke-width="1"/>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <pattern id="hudGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#A855F7" stroke-opacity="0.06" stroke-width="1"/>
     </pattern>
 
-    <clipPath id="frameFinal">
-      <rect x="2" y="2" width="1196" height="336" rx="16"/>
+    <clipPath id="bannerClip">
+      <rect x="2" y="2" width="1196" height="396" rx="18"/>
     </clipPath>
   </defs>
 
-  <g clip-path="url(#frameFinal)">
-    <rect width="1200" height="340" fill="url(#bgFinal)"/>
-    <rect width="1200" height="340" fill="url(#gridFinal)"/>
-    <rect width="1200" height="340" fill="url(#redPurpleGlow)"/>
+  <g clip-path="url(#bannerClip)">
+    <!-- Base Layers -->
+    <rect width="1200" height="400" fill="url(#bg3d)"/>
+    <rect width="1200" height="400" fill="url(#hudGrid)"/>
+    <rect width="1200" height="400" fill="url(#globeGlow)"/>
+    <rect width="1200" height="400" fill="url(#leftGlow)"/>
+
+    <!-- Perspective 3D Floor Grid -->
+    <g opacity="0.22" stroke="#FF1744" stroke-width="0.9">
+      <line x1="0" y1="355" x2="1200" y2="355"/>
+      <line x1="0" y1="372" x2="1200" y2="372" stroke="#A855F7"/>
+      <line x1="0" y1="390" x2="1200" y2="390"/>
+      <line x1="600" y1="340" x2="80" y2="400"/>
+      <line x1="600" y1="340" x2="320" y2="400"/>
+      <line x1="600" y1="340" x2="600" y2="400"/>
+      <line x1="600" y1="340" x2="880" y2="400"/>
+      <line x1="600" y1="340" x2="1120" y2="400"/>
+    </g>
 
     <!-- Animated Scanline -->
-    <rect x="0" y="0" width="1200" height="2" fill="url(#accentFinal)" opacity="0.45">
-      <animate attributeName="y" values="0;340;0" dur="6.5s" repeatCount="indefinite"/>
+    <rect x="0" y="0" width="1200" height="2" fill="url(#redPurple)" opacity="0.38">
+      <animate attributeName="y" values="0;400;0" dur="7s" repeatCount="indefinite"/>
     </rect>
 
-    <!-- HUD Corner Brackets (Red Left / Purple Right) -->
-    <path d="M 22 56 L 22 22 L 66 22" fill="none" stroke="#FF1744" stroke-width="2.5"/>
-    <path d="M 1134 22 L 1178 22 L 1178 56" fill="none" stroke="#A855F7" stroke-width="2.5"/>
-    <path d="M 22 284 L 22 318 L 66 318" fill="none" stroke="#FF1744" stroke-width="2.5"/>
-    <path d="M 1134 318 L 1178 318 L 1178 284" fill="none" stroke="#A855F7" stroke-width="2.5"/>
+    <!-- Top Diagonal Accent Slash -->
+    <polygon points="0,0 56,0 0,56" fill="#FF1744" opacity="0.9"/>
 
-    <!-- Top Nav Bar -->
-    <rect x="270" y="20" width="660" height="32" rx="16" fill="#101014" fill-opacity="0.92" stroke="url(#borderFinal)" stroke-width="1.2"/>
-    <text x="600" y="41" text-anchor="middle" font-family="Segoe UI, Ubuntu, monospace" font-size="12" font-weight="600" letter-spacing="2.3" fill="#F5F5F5">
-      ABOUT   <tspan fill="#FF1744">•</tspan>   PROJECTS   <tspan fill="#A855F7">•</tspan>   ACHIEVEMENTS   <tspan fill="#FF1744">•</tspan>   ANALYTICS   <tspan fill="#A855F7">•</tspan>   CONNECT
+    <!-- Top Left Subtle Tag -->
+    <text x="58" y="34" font-family="Segoe UI, Ubuntu, sans-serif" font-size="14" font-weight="600" fill="#F5F5F5" letter-spacing="1.2">
+      sanjay <tspan fill="#FF1744">•</tspan> <tspan fill="#94A3B8">AI &amp; Full Stack Developer</tspan>
     </text>
 
+    <!-- Corner Brackets -->
+    <path d="M 48 118 L 48 100 L 68 100" fill="none" stroke="#FF1744" stroke-width="2.2"/>
+    <path d="M 556 100 L 576 100 L 576 118" fill="none" stroke="#A855F7" stroke-width="2.2"/>
+    <path d="M 48 190 L 48 208 L 68 208" fill="none" stroke="#FF1744" stroke-width="2.2"/>
+    <path d="M 556 208 L 576 208 L 576 190" fill="none" stroke="#A855F7" stroke-width="2.2"/>
+
     <!-- Terminal Prompt -->
-    <text x="600" y="96" text-anchor="middle" font-family="JetBrains Mono, Fira Code, monospace" font-size="15" fill="#CBD5E1">
-      <tspan fill="#FF1744">&gt;_</tspan> sanjaysambat@github:<tspan fill="#00E5FF">~$</tspan> whoami
+    <text x="64" y="84" font-family="JetBrains Mono, Fira Code, monospace" font-size="16" fill="#CBD5E1">
+      <tspan fill="#FF1744">&gt;</tspan> sanjay@github:<tspan fill="#00E5FF">~$</tspan> whoami
       <tspan fill="#A855F7">
         <animate attributeName="opacity" values="1;0;1" dur="0.95s" repeatCount="indefinite"/>█
       </tspan>
     </text>
 
-    <!-- Hero Name -->
-    <text x="600" y="182" text-anchor="middle" font-family="Segoe UI, Arial Black, sans-serif" font-size="88" font-weight="900" letter-spacing="9" fill="#F5F5F5" filter="url(#glowFinal)">
-      SANJAY <tspan fill="url(#sRedPurple)">S</tspan>
+    <!-- Dominant Hero Name: SANJAY ONLY -->
+    <text x="312" y="178" text-anchor="middle" font-family="Segoe UI, Arial Black, sans-serif" font-size="94" font-weight="900" letter-spacing="12" fill="#F5F5F5" filter="url(#neonGlow3d)">
+      SAN<tspan fill="url(#redPurple)">JAY</tspan>
     </text>
 
-    <!-- Glowing Red → Purple → Cyan Underline -->
-    <rect x="310" y="200" width="580" height="3.5" rx="2" fill="url(#accentFinal)">
-      <animate attributeName="opacity" values="0.7;1;0.7" dur="2.2s" repeatCount="indefinite"/>
-    </rect>
-
-    <!-- Title -->
-    <text x="600" y="236" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600" letter-spacing="3.5" fill="#F5F5F5">
-      AI <tspan fill="#A855F7">&amp;</tspan> Full Stack Developer
+    <!-- Subtitle -->
+    <text x="312" y="218" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" letter-spacing="4.2" fill="#E2E8F0">
+      AI &amp; FULL STACK DEVELOPER <tspan fill="#FF1744">///</tspan>
     </text>
 
-    <!-- Role Pills -->
-    <g transform="translate(292, 264)">
-      <rect x="0" y="0" width="140" height="36" rx="9" fill="#101014" stroke="#FF1744" stroke-width="1.4"/>
-      <text x="70" y="23" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#F5F5F5">⚡ AI / ML</text>
+    <!-- Technology Badges -->
+    <g transform="translate(52, 242)">
+      <rect x="0" y="0" width="118" height="34" rx="8" fill="#101014" stroke="#FF1744" stroke-width="1.3"/>
+      <text x="59" y="22" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#F5F5F5">⚡ AI / ML</text>
 
-      <rect x="158" y="0" width="140" height="36" rx="9" fill="#101014" stroke="#A855F7" stroke-width="1.4"/>
-      <text x="228" y="23" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#F5F5F5">🧱 Full Stack</text>
+      <rect x="132" y="0" width="128" height="34" rx="8" fill="#101014" stroke="#A855F7" stroke-width="1.3"/>
+      <text x="196" y="22" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#F5F5F5">🧱 FULL STACK</text>
 
-      <rect x="316" y="0" width="140" height="36" rx="9" fill="#101014" stroke="#00E5FF" stroke-width="1.4"/>
-      <text x="386" y="23" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#F5F5F5">📄 Research</text>
+      <rect x="274" y="0" width="122" height="34" rx="8" fill="#101014" stroke="#00E5FF" stroke-width="1.3"/>
+      <text x="335" y="22" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#F5F5F5">🧪 RESEARCH</text>
 
-      <rect x="474" y="0" width="140" height="36" rx="9" fill="#101014" stroke="#FF1744" stroke-width="1.4"/>
-      <text x="544" y="23" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#F5F5F5">&lt;/&gt; Developer</text>
+      <rect x="410" y="0" width="122" height="34" rx="8" fill="#101014" stroke="#FF1744" stroke-width="1.3"/>
+      <text x="471" y="22" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#F5F5F5">&lt;/&gt; DEVELOPER</text>
     </g>
 
-    <!-- Decorative Code Tags -->
-    <text x="72" y="182" font-family="JetBrains Mono, monospace" font-size="42" font-weight="800" fill="#FF1744" opacity="0.28">&lt;/&gt;</text>
-    <text x="1048" y="182" font-family="JetBrains Mono, monospace" font-size="42" font-weight="800" fill="#A855F7" opacity="0.28">&lt;/&gt;</text>
+    <!-- Glowing Horizontal Separator -->
+    <rect x="52" y="294" width="532" height="2.5" rx="1.5" fill="url(#redPurple)">
+      <animate attributeName="opacity" values="0.65;1;0.65" dur="2.2s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Bottom Highlights Strip -->
+    <g transform="translate(54, 326)" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#F5F5F5">
+      <text x="0" y="0">🎓 B.Tech</text>
+      <text x="0" y="18" font-size="11" fill="#94A3B8">AI &amp; DS</text>
+
+      <line x1="112" y1="-12" x2="112" y2="22" stroke="#334155" stroke-width="1"/>
+
+      <text x="132" y="0">💻 10+</text>
+      <text x="132" y="18" font-size="11" fill="#94A3B8">Projects</text>
+
+      <line x1="242" y1="-12" x2="242" y2="22" stroke="#334155" stroke-width="1"/>
+
+      <text x="262" y="0">📄 2+</text>
+      <text x="262" y="18" font-size="11" fill="#94A3B8">Research Papers</text>
+
+      <line x1="402" y1="-12" x2="402" y2="22" stroke="#334155" stroke-width="1"/>
+
+      <text x="422" y="0">🏆 Hackathons</text>
+      <text x="422" y="18" font-size="11" fill="#94A3B8">&amp; Events</text>
+    </g>
+
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!--          RIGHT SIDE: ANIMATED 3D AI HOLOGRAPHIC SCENE          -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+
+    <!-- Holographic Digital Earth Wireframe -->
+    <g transform="translate(915, 190)">
+      <circle cx="0" cy="0" r="126" fill="none" stroke="#A855F7" stroke-opacity="0.35" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="126" fill="none" stroke="#FF1744" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="6 10">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="28s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Latitude Ellipses -->
+      <ellipse cx="0" cy="0" rx="126" ry="42" fill="none" stroke="#A855F7" stroke-opacity="0.28" stroke-width="1"/>
+      <ellipse cx="0" cy="-48" rx="108" ry="26" fill="none" stroke="#FF1744" stroke-opacity="0.25" stroke-width="1"/>
+      <ellipse cx="0" cy="48" rx="108" ry="26" fill="none" stroke="#00E5FF" stroke-opacity="0.22" stroke-width="1"/>
+      <!-- Rotating Meridian Ellipses -->
+      <g>
+        <ellipse cx="0" cy="0" rx="48" ry="126" fill="none" stroke="#A855F7" stroke-opacity="0.28" stroke-width="1"/>
+        <ellipse cx="0" cy="0" rx="92" ry="126" fill="none" stroke="#FF1744" stroke-opacity="0.24" stroke-width="1"/>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="36s" repeatCount="indefinite"/>
+      </g>
+
+      <!-- Orbiting Neon Ring 1 (Tilted Red-Purple) -->
+      <ellipse cx="0" cy="0" rx="176" ry="46" fill="none" stroke="url(#redPurple)" stroke-width="2" transform="rotate(-16)" filter="url(#softGlow)">
+        <animate attributeName="opacity" values="0.65;1;0.65" dur="3s" repeatCount="indefinite"/>
+      </ellipse>
+
+      <!-- Orbiting Satellite Dot -->
+      <circle r="4.5" fill="#00E5FF" filter="url(#softGlow)">
+        <animateMotion dur="6s" repeatCount="indefinite" path="M -168 48 A 176 46 -16 1 0 168 -48 A 176 46 -16 1 0 -168 48 Z"/>
+      </circle>
+
+      <!-- Glowing 3D Platform Base -->
+      <ellipse cx="0" cy="112" rx="132" ry="22" fill="#101014" fill-opacity="0.85" stroke="url(#redPurple)" stroke-width="2.2" filter="url(#softGlow)"/>
+      <ellipse cx="0" cy="112" rx="92" ry="13" fill="none" stroke="#00E5FF" stroke-opacity="0.6" stroke-width="1.2">
+        <animate attributeName="opacity" values="0.3;0.9;0.3" dur="2.4s" repeatCount="indefinite"/>
+      </ellipse>
+
+      <!-- Floating Transparent 3D AI Cube -->
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0,-8; 0,10; 0,-8" dur="4s" repeatCount="indefinite"/>
+        <!-- Top Face -->
+        <polygon points="0,-64 62,-32 0,0 -62,-32" fill="url(#cubeTop)" stroke="#FF1744" stroke-width="2" filter="url(#softGlow)"/>
+        <!-- Left Face -->
+        <polygon points="-62,-32 0,0 0,68 -62,36" fill="url(#cubeLeft)" stroke="#FF1744" stroke-width="2"/>
+        <!-- Right Face -->
+        <polygon points="62,-32 0,0 0,68 62,36" fill="url(#cubeRight)" stroke="#A855F7" stroke-width="2"/>
+        <!-- Inner Glowing Core Edges -->
+        <line x1="0" y1="0" x2="0" y2="68" stroke="#00E5FF" stroke-width="1.8" opacity="0.85"/>
+        <!-- AI Text on Right Face -->
+        <text x="31" y="34" text-anchor="middle" font-family="Segoe UI, Arial Black, sans-serif" font-size="24" font-weight="900" fill="#F5F5F5" transform="skewY(-26) translate(0, 14)" filter="url(#softGlow)">AI</text>
+        <!-- Node Dots -->
+        <circle cx="0" cy="-64" r="3" fill="#00E5FF"/>
+        <circle cx="-62" cy="-32" r="3" fill="#FF1744"/>
+        <circle cx="62" cy="-32" r="3" fill="#A855F7"/>
+        <circle cx="0" cy="68" r="3" fill="#00E5FF"/>
+      </g>
+
+      <!-- Floating Glass Code Panel (Left) -->
+      <g transform="translate(-210, -110)">
+        <animateTransform attributeName="transform" type="translate" values="-210,-110; -210,-98; -210,-110" dur="5s" repeatCount="indefinite"/>
+        <rect x="0" y="0" width="128" height="84" rx="10" fill="url(#glassPanel)" stroke="#A855F7" stroke-width="1.4" filter="url(#softGlow)"/>
+        <text x="14" y="24" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#00E5FF">&lt;/&gt;</text>
+        <line x1="14" y1="38" x2="96" y2="38" stroke="#FF1744" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+        <line x1="14" y1="52" x2="108" y2="52" stroke="#A855F7" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+        <line x1="14" y1="66" x2="72" y2="66" stroke="#00E5FF" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+      </g>
+
+      <!-- Floating Glass Code Panel (Right) -->
+      <g transform="translate(106, -90)">
+        <animateTransform attributeName="transform" type="translate" values="106,-90; 106,-76; 106,-90" dur="4.6s" repeatCount="indefinite"/>
+        <rect x="0" y="0" width="122" height="76" rx="10" fill="url(#glassPanel)" stroke="#FF1744" stroke-width="1.4" filter="url(#softGlow)"/>
+        <text x="12" y="22" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FF1744">AI_CORE</text>
+        <line x1="12" y1="36" x2="94" y2="36" stroke="#00E5FF" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+        <line x1="12" y1="49" x2="106" y2="49" stroke="#A855F7" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+        <line x1="12" y1="62" x2="68" y2="62" stroke="#FF1744" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+      </g>
+
+      <!-- Minimal HUD Reticle Rings (Right Side) -->
+      <g transform="translate(132, 34)">
+        <circle cx="0" cy="0" r="22" fill="none" stroke="#FF1744" stroke-width="1.4" stroke-dasharray="4 4">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="12s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="0" cy="0" r="10" fill="#FF1744" fill-opacity="0.25" stroke="#00E5FF" stroke-width="1.2">
+          <animate attributeName="r" values="8;13;8" dur="2.2s" repeatCount="indefinite"/>
+        </circle>
+      </g>
+    </g>
   </g>
 
-  <rect x="2" y="2" width="1196" height="336" rx="16" fill="none" stroke="url(#borderFinal)" stroke-width="2"/>
+  <!-- Outer Neon Gradient Frame -->
+  <rect x="2" y="2" width="1196" height="396" rx="18" fill="none" stroke="url(#border3d)" stroke-width="2.2"/>
 </svg>
