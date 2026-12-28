@@ -1,0 +1,26 @@
+<svg width="100%" viewBox="0 0 1200 28" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="divFinal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050505" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#FF1744" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#A855F7" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#FF1744" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#050505" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glowDivFinal">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <line x1="0" y1="14" x2="1200" y2="14" stroke="url(#divFinal)" stroke-width="2" filter="url(#glowDivFinal)"/>
+  <polygon points="600,5 612,14 600,23 588,14" fill="#A855F7" stroke="#FF1744" stroke-width="1.5">
+    <animate attributeName="opacity" values="0.75;1;0.75" dur="2.2s" repeatCount="indefinite"/>
+  </polygon>
+  <rect x="-110" y="12.5" width="110" height="3" rx="1.5" fill="#00E5FF" opacity="0.9">
+    <animate attributeName="x" values="-110;1200" dur="4s" repeatCount="indefinite"/>
+  </rect>
+</svg>

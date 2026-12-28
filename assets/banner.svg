@@ -1,0 +1,115 @@
+<svg width="100%" viewBox="0 0 1200 340" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgFinal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050505"/>
+      <stop offset="50%" stop-color="#101014"/>
+      <stop offset="100%" stop-color="#14071a"/>
+    </linearGradient>
+
+    <radialGradient id="redPurpleGlow" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#FF1744" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#A855F7" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#050505" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="accentFinal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF1744"/>
+      <stop offset="65%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#00E5FF"/>
+    </linearGradient>
+
+    <linearGradient id="borderFinal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF1744"/>
+      <stop offset="50%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#FF1744"/>
+    </linearGradient>
+
+    <linearGradient id="sRedPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF1744"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+
+    <filter id="glowFinal" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <pattern id="gridFinal" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#FF1744" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+
+    <clipPath id="frameFinal">
+      <rect x="2" y="2" width="1196" height="336" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frameFinal)">
+    <rect width="1200" height="340" fill="url(#bgFinal)"/>
+    <rect width="1200" height="340" fill="url(#gridFinal)"/>
+    <rect width="1200" height="340" fill="url(#redPurpleGlow)"/>
+
+    <!-- Animated Scanline -->
+    <rect x="0" y="0" width="1200" height="2" fill="url(#accentFinal)" opacity="0.45">
+      <animate attributeName="y" values="0;340;0" dur="6.5s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- HUD Corner Brackets (Red Left / Purple Right) -->
+    <path d="M 22 56 L 22 22 L 66 22" fill="none" stroke="#FF1744" stroke-width="2.5"/>
+    <path d="M 1134 22 L 1178 22 L 1178 56" fill="none" stroke="#A855F7" stroke-width="2.5"/>
+    <path d="M 22 284 L 22 318 L 66 318" fill="none" stroke="#FF1744" stroke-width="2.5"/>
+    <path d="M 1134 318 L 1178 318 L 1178 284" fill="none" stroke="#A855F7" stroke-width="2.5"/>
+
+    <!-- Top Nav Bar -->
+    <rect x="270" y="20" width="660" height="32" rx="16" fill="#101014" fill-opacity="0.92" stroke="url(#borderFinal)" stroke-width="1.2"/>
+    <text x="600" y="41" text-anchor="middle" font-family="Segoe UI, Ubuntu, monospace" font-size="12" font-weight="600" letter-spacing="2.3" fill="#F5F5F5">
+      ABOUT   <tspan fill="#FF1744">•</tspan>   PROJECTS   <tspan fill="#A855F7">•</tspan>   ACHIEVEMENTS   <tspan fill="#FF1744">•</tspan>   ANALYTICS   <tspan fill="#A855F7">•</tspan>   CONNECT
+    </text>
+
+    <!-- Terminal Prompt -->
+    <text x="600" y="96" text-anchor="middle" font-family="JetBrains Mono, Fira Code, monospace" font-size="15" fill="#CBD5E1">
+      <tspan fill="#FF1744">&gt;_</tspan> sanjaysambat@github:<tspan fill="#00E5FF">~$</tspan> whoami
+      <tspan fill="#A855F7">
+        <animate attributeName="opacity" values="1;0;1" dur="0.95s" repeatCount="indefinite"/>█
+      </tspan>
+    </text>
+
+    <!-- Hero Name -->
+    <text x="600" y="182" text-anchor="middle" font-family="Segoe UI, Arial Black, sans-serif" font-size="88" font-weight="900" letter-spacing="9" fill="#F5F5F5" filter="url(#glowFinal)">
+      SANJAY <tspan fill="url(#sRedPurple)">S</tspan>
+    </text>
+
+    <!-- Glowing Red → Purple → Cyan Underline -->
+    <rect x="310" y="200" width="580" height="3.5" rx="2" fill="url(#accentFinal)">
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="2.2s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Title -->
+    <text x="600" y="236" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600" letter-spacing="3.5" fill="#F5F5F5">
+      AI <tspan fill="#A855F7">&amp;</tspan> Full Stack Developer
+    </text>
+
+    <!-- Role Pills -->
+    <g transform="translate(292, 264)">
+      <rect x="0" y="0" width="140" height="36" rx="9" fill="#101014" stroke="#FF1744" stroke-width="1.4"/>
+      <text x="70" y="23" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#F5F5F5">⚡ AI / ML</text>
+
+      <rect x="158" y="0" width="140" height="36" rx="9" fill="#101014" stroke="#A855F7" stroke-width="1.4"/>
+      <text x="228" y="23" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#F5F5F5">🧱 Full Stack</text>
+
+      <rect x="316" y="0" width="140" height="36" rx="9" fill="#101014" stroke="#00E5FF" stroke-width="1.4"/>
+      <text x="386" y="23" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#F5F5F5">📄 Research</text>
+
+      <rect x="474" y="0" width="140" height="36" rx="9" fill="#101014" stroke="#FF1744" stroke-width="1.4"/>
+      <text x="544" y="23" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#F5F5F5">&lt;/&gt; Developer</text>
+    </g>
+
+    <!-- Decorative Code Tags -->
+    <text x="72" y="182" font-family="JetBrains Mono, monospace" font-size="42" font-weight="800" fill="#FF1744" opacity="0.28">&lt;/&gt;</text>
+    <text x="1048" y="182" font-family="JetBrains Mono, monospace" font-size="42" font-weight="800" fill="#A855F7" opacity="0.28">&lt;/&gt;</text>
+  </g>
+
+  <rect x="2" y="2" width="1196" height="336" rx="16" fill="none" stroke="url(#borderFinal)" stroke-width="2"/>
+</svg>
