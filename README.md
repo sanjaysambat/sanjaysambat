@@ -11,24 +11,6 @@
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2800&pause=900&color=FF1744&background=101014&center=true&vCenter=true&width=860&height=50&lines=Full+Stack+Developer+in+the+making;AI+%26+Data+Science+Undergraduate;Presented+2+Research+Papers+(2026);Building+with+Python+%26+TypeScript" alt="Typing Animation" />
 </a>
 
-<br/><br/>
-
-<!-- Dual-Photo Hero Composition -->
-<table width="100%">
-  <tr>
-    <td align="center" width="50%" valign="middle">
-      <img src="./assets/profile-main.webp" width="94%" alt="SANJAY S — Main Portrait" />
-      <br/>
-      <sub><code>// IDENTITY_MODULE :: SANJAY.S</code></sub>
-    </td>
-    <td align="center" width="50%" valign="middle">
-      <img src="./assets/profile-workspace.webp" width="94%" alt="SANJAY S — Developer Workspace" />
-      <br/>
-      <sub><code>// WORKSPACE_MODULE :: BUILD_ENV</code></sub>
-    </td>
-  </tr>
-</table>
-
 <br/>
 
 <!-- Status Telemetry Strip -->
